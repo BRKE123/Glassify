@@ -1,4 +1,4 @@
-// Glassify v1.0 by BRKE · https://github.com/BRKE123
+// Glassify v1.0.1 by BRKE · https://github.com/BRKE123
 // Glassify — mirror the visible Now Playing video, without starting another player.
 (function boot(){
   const S=window.Spicetify;
@@ -109,10 +109,26 @@
       backdrop-filter:blur(var(--glassify-${id}Blur));border-radius:14px;
       box-shadow:inset 0 0 0 1px #ffffff1f,0 0 12px #a2aaff0a;
     }`;
+  // Keep the search popup above playlist headings. A backdrop filter on
+  // its ancestor traps fixed-position descendants inside the navigation bar.
+  style.textContent+=`
+    body.glassify #main :is(.Root__globalNav,.Root__global-nav){
+      position:relative;z-index:100!important;overflow:visible!important;
+      backdrop-filter:none!important;
+    }
+    body.glassify.dynamic #main :is(.Root__globalNav,.Root__global-nav)::before{
+      content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+      border-radius:inherit;backdrop-filter:blur(var(--glassify-topBlur));
+    }
+    body.glassify #main .Root__main-view{isolation:isolate}
+    body.glassify #main :is(.Root__globalNav,.Root__global-nav) [role="listbox"]{
+      pointer-events:auto;overscroll-behavior:contain;
+    }
+  `;
   document.head.append(style);
   const panel=document.createElement('dialog');panel.id='glassify-dialog';
   const range=(name,title,max=100,min=0)=>`<label>${title}<input type="range" name="${name}" min="${min}" max="${max}"><output></output></label>`;
-  panel.innerHTML=`<strong>Glassify v1.0 · by BRKE</strong>
+  panel.innerHTML=`<strong>Glassify v1.0.1 · by BRKE</strong>
     <label><input type="checkbox" name="on"> Enable background</label>
     <label><input type="checkbox" name="glass"> Dynamic glass around the video</label>
     <label><input type="checkbox" name="center"> Keep video inside the center panel</label>

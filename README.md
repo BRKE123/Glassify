@@ -1,4 +1,4 @@
-# Glassify v1.0
+# Glassify v1.0.1
 
 Developed by [BRKE](https://github.com/BRKE123)
 
